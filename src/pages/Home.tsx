@@ -175,19 +175,37 @@ const Home = () => {
             </Card>
           ))}
         </div>
+        </div>
       </section>
 
       {/* CTA */}
       <section className="container pb-20">
-        <div className="rounded-3xl gradient-primary p-10 md:p-16 text-center text-primary-foreground shadow-glow">
-          <Smile className="size-12 mx-auto mb-4 opacity-90" />
-          <h2 className="font-display font-bold text-3xl md:text-5xl">Ready for a brighter smile?</h2>
-          <p className="mt-4 opacity-90 max-w-xl mx-auto">Book your appointment in under a minute. We'll confirm by phone or email.</p>
-          <Button asChild size="lg" className="mt-7 bg-background text-primary hover:bg-background/90 shadow-card">
-            <Link to="/book">
-              <Calendar className="size-4" /> Book Appointment
-            </Link>
-          </Button>
+        <div className="relative overflow-hidden rounded-3xl gradient-primary p-10 md:p-16 text-center text-primary-foreground shadow-glow">
+          {/* CTA decorative animations */}
+          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+            <div className="absolute -top-20 -left-20 size-72 rounded-full bg-primary-foreground/10 blur-3xl animate-blob" />
+            <div className="absolute -bottom-24 -right-16 size-80 rounded-full bg-primary-foreground/10 blur-3xl animate-blob-slow" />
+            <div className="absolute top-10 right-10 size-24 rounded-full border-2 border-primary-foreground/20 animate-pulse-ring" />
+            <div className="absolute bottom-10 left-10 size-16 rounded-full border-2 border-primary-foreground/20 animate-pulse-ring" style={{ animationDelay: "-2s" }} />
+            <div
+              className="absolute inset-0 opacity-30"
+              style={{
+                background: "linear-gradient(90deg, transparent, hsl(var(--primary-foreground) / 0.15), transparent)",
+                backgroundSize: "200% 100%",
+                animation: "shimmer 6s linear infinite",
+              }}
+            />
+          </div>
+          <div className="relative">
+            <Smile className="size-12 mx-auto mb-4 opacity-90 animate-float" />
+            <h2 className="font-display font-bold text-3xl md:text-5xl">Ready for a brighter smile?</h2>
+            <p className="mt-4 opacity-90 max-w-xl mx-auto">Book your appointment in under a minute. We'll confirm by phone or email.</p>
+            <Button asChild size="lg" className="mt-7 bg-background text-primary hover:bg-background/90 shadow-card hover:scale-105 transition-transform">
+              <Link to="/book">
+                <Calendar className="size-4" /> Book Appointment
+              </Link>
+            </Button>
+          </div>
         </div>
       </section>
     </>

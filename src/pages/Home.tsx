@@ -93,7 +93,9 @@ const Home = () => {
       </section>
 
       {/* SERVICES PREVIEW */}
-      <section className="container py-20">
+      <section className="relative overflow-hidden">
+        <AnimatedBackground variant="grid" />
+        <div className="container py-20 relative">
         <div className="text-center max-w-2xl mx-auto mb-12">
           <p className="text-primary font-semibold uppercase tracking-widest text-xs">What we do</p>
           <h2 className="font-display font-bold text-4xl md:text-5xl mt-2">Comprehensive dental care</h2>

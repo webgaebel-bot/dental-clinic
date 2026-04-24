@@ -121,11 +121,13 @@ const Home = () => {
             </motion.div>
           ))}
         </div>
+        </div>
       </section>
 
       {/* DOCTORS */}
-      <section className="bg-secondary/40 py-20">
-        <div className="container">
+      <section className="relative overflow-hidden bg-secondary/40">
+        <AnimatedBackground variant="mesh" />
+        <div className="container py-20 relative">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <p className="text-primary font-semibold uppercase tracking-widest text-xs">Meet the team</p>
             <h2 className="font-display font-bold text-4xl md:text-5xl mt-2">Doctors who care</h2>
@@ -137,7 +139,7 @@ const Home = () => {
               { name: "Dr. James Bennett", role: "Endodontics", img: doc2 },
               { name: "Dr. Sofia Rivera", role: "Orthodontics", img: doc3 },
             ].map((d) => (
-              <Card key={d.name} className="overflow-hidden border-border/60 hover:shadow-card transition-smooth">
+              <Card key={d.name} className="overflow-hidden border-border/60 hover:shadow-card transition-smooth hover:-translate-y-1 duration-300">
                 <img src={d.img} alt={d.name} loading="lazy" width={768} height={896} className="w-full aspect-[4/5] object-cover" />
                 <div className="p-5">
                   <h3 className="font-display font-bold text-lg">{d.name}</h3>

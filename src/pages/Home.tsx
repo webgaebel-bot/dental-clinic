@@ -6,6 +6,7 @@ import {
   Sparkles, Smile, Stethoscope, ShieldCheck, Star, Calendar, ArrowRight,
 } from "lucide-react";
 import heroImg from "@/assets/hero-dental.jpg";
+import AnimatedBackground from "@/components/AnimatedBackground";
 import doc1 from "@/assets/doctor-1.jpg";
 import doc2 from "@/assets/doctor-2.jpg";
 import doc3 from "@/assets/doctor-3.jpg";

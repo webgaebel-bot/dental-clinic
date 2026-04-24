@@ -5,8 +5,8 @@ import { Sparkles } from "lucide-react";
  * Dental-themed: drifting tooth icons, sparkle bubbles, soft mint blobs.
  * Sits behind ALL content (z = -10), pointer-events none.
  */
-const ToothIcon = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+const ToothIcon = ({ className = "", style }: { className?: string; style?: React.CSSProperties }) => (
+  <svg viewBox="0 0 64 64" className={className} style={style} fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <path
       d="M32 6c-7 0-11 3-15 3S8 7 8 14c0 8 3 12 5 19 2 6 2 18 7 23 3 3 6-1 7-7 1-5 2-12 5-12s4 7 5 12c1 6 4 10 7 7 5-5 5-17 7-23 2-7 5-11 5-19 0-7-5-5-9-5s-8-3-15-3Z"
       fill="hsl(var(--primary) / 0.12)"
@@ -79,7 +79,7 @@ const SiteBackground = () => {
             animationDuration: `${t.dur}s`,
           }}
         >
-          <ToothIcon className="opacity-60" style={{ width: t.size, height: t.size } as any} />
+          <ToothIcon className="opacity-60" style={{ width: t.size, height: t.size }} />
         </div>
       ))}
 

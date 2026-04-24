@@ -16,8 +16,9 @@ const Home = () => {
   return (
     <>
       {/* HERO */}
-      <section className="gradient-hero relative overflow-hidden">
-        <div className="container py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center">
+      <section className="relative overflow-hidden bg-background">
+        <AnimatedBackground variant="hero" />
+        <div className="container py-16 md:py-24 grid lg:grid-cols-2 gap-12 items-center relative">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}

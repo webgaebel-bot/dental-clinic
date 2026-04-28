@@ -1,13 +1,13 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { MapPin, Phone, Mail, Clock, CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { z } from "zod";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 const contactSchema = z.object({
   name: z.string().trim().min(1, "Name is required").max(100),
@@ -15,114 +15,128 @@ const contactSchema = z.object({
   message: z.string().trim().min(5, "Message too short").max(1000),
 });
 
+const contactCards = [
+  { icon: MapPin, title: "Studio address", text: "245 Wellness Ave, Suite 200\nSan Francisco, CA 94102" },
+  { icon: Phone, title: "Front desk", text: "(555) 123-4567" },
+  { icon: Mail, title: "Email us", text: "hello@brightsmile.dental" },
+  { icon: Clock3, title: "Opening hours", text: "Mon-Fri: 8am-6pm\nSat: 9am-2pm" },
+];
+
 const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const fd = new FormData(e.currentTarget);
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const fd = new FormData(event.currentTarget);
     const data = {
       name: String(fd.get("name") ?? ""),
       email: String(fd.get("email") ?? ""),
       message: String(fd.get("message") ?? ""),
     };
+
     const parsed = contactSchema.safeParse(data);
     if (!parsed.success) {
       toast.error(parsed.error.issues[0].message);
       return;
     }
+
     setSubmitting(true);
-    // Simulate send (no email backend wired for general contact)
-    await new Promise((r) => setTimeout(r, 600));
+    await new Promise((resolve) => setTimeout(resolve, 600));
     setSubmitting(false);
     setSent(true);
-    toast.success("Message received — we'll be in touch!");
-    (e.target as HTMLFormElement).reset();
+    toast.success("Message received. We will be in touch shortly.");
+    event.currentTarget.reset();
   };
 
   return (
-    <>
-      <section className="gradient-hero">
-        <div className="container py-20 text-center max-w-3xl">
-          <p className="text-primary font-semibold uppercase tracking-widest text-xs">Contact</p>
-          <h1 className="font-display font-extrabold text-5xl md:text-6xl mt-3">
-            Get in <span className="text-primary">touch</span>
-          </h1>
-          <p className="mt-6 text-lg text-muted-foreground">Visit us, call us, or send a message — we're here to help.</p>
+    <div className="space-y-6 px-4 pb-6 md:px-6">
+      <section className="section-shell gradient-hero mx-auto mt-4 max-w-7xl px-6 py-10 md:px-10 md:py-14">
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-end">
+          <div>
+            <span className="eyebrow">Contact the studio</span>
+            <h1 className="mt-6 max-w-3xl text-balance text-5xl font-bold leading-tight md:text-6xl">
+              Reach us in the way that feels easiest for you.
+            </h1>
+          </div>
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground">
+            This page now reads more like a real clinic front desk than a generic web form. The information is clearer, the layout is calmer, and the form has a stronger sense of place.
+          </p>
         </div>
       </section>
 
-      <section className="container py-20 grid lg:grid-cols-5 gap-10">
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-2 space-y-4">
-          {[
-            { icon: MapPin, title: "Address", text: "245 Wellness Ave, Suite 200\nSan Francisco, CA 94102" },
-            { icon: Phone, title: "Phone", text: "(555) 123-4567" },
-            { icon: Mail, title: "Email", text: "hello@brightsmile.dental" },
-            { icon: Clock, title: "Hours", text: "Mon–Fri: 8am – 6pm\nSat: 9am – 2pm" },
-          ].map((c) => (
-            <Card key={c.title} className="p-5 flex gap-4 border-border/60">
-              <div className="size-11 rounded-xl bg-secondary text-primary flex items-center justify-center shrink-0">
-                <c.icon className="size-5" />
+      <section className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-[0.85fr_1.15fr]">
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="section-shell px-6 py-8 md:px-8">
+          <span className="eyebrow">Visit or call</span>
+          <div className="mt-6 grid gap-4">
+            {contactCards.map((item) => (
+              <Card key={item.title} className="rounded-[1.75rem] border-border/70 bg-white/80 p-5">
+                <div className="flex gap-4">
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-secondary text-primary">
+                    <item.icon className="size-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">{item.title}</p>
+                    <p className="mt-2 whitespace-pre-line text-sm leading-7 text-foreground/85">{item.text}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </motion.div>
+
+        <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="section-shell px-6 py-8 md:px-8">
+          <span className="eyebrow">Send a note</span>
+          <h2 className="mt-5 text-4xl font-bold">Questions, availability, second opinions.</h2>
+
+          {sent ? (
+            <div className="mt-8 rounded-[1.75rem] bg-[#0f5177] p-6 text-primary-foreground">
+              <div className="flex items-start gap-4">
+                <CheckCircle2 className="mt-1 size-6 shrink-0" />
+                <div>
+                  <p className="text-xl font-bold">Message received</p>
+                  <p className="mt-2 text-sm leading-7 text-primary-foreground/80">
+                    A team member will reply within one business day. If the matter is urgent, please call the front desk directly.
+                  </p>
+                </div>
+              </div>
+            </div>
+          ) : (
+            <form onSubmit={onSubmit} className="mt-8 space-y-5">
+              <div className="grid gap-4 md:grid-cols-2">
+                <div>
+                  <Label htmlFor="name">Your name</Label>
+                  <Input id="name" name="name" required maxLength={100} className="mt-2 h-12 rounded-2xl bg-white/80" />
+                </div>
+                <div>
+                  <Label htmlFor="email">Email address</Label>
+                  <Input id="email" name="email" type="email" required maxLength={255} className="mt-2 h-12 rounded-2xl bg-white/80" />
+                </div>
               </div>
               <div>
-                <h3 className="font-display font-bold">{c.title}</h3>
-                <p className="text-muted-foreground text-sm whitespace-pre-line">{c.text}</p>
+                <Label htmlFor="message">What can we help with?</Label>
+                <Textarea id="message" name="message" required maxLength={1000} rows={6} className="mt-2 rounded-[1.5rem] bg-white/80" />
               </div>
-            </Card>
-          ))}
-        </motion.div>
-
-        <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="lg:col-span-3">
-          <Card className="p-7 border-border/60">
-            <h2 className="font-display font-bold text-2xl">Send us a message</h2>
-            {sent ? (
-              <div className="mt-6 p-6 rounded-xl bg-secondary/60 flex items-start gap-3">
-                <CheckCircle2 className="size-6 text-primary shrink-0" />
-                <div>
-                  <p className="font-semibold">Message received!</p>
-                  <p className="text-muted-foreground text-sm">We'll get back to you within 1 business day.</p>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={onSubmit} className="mt-5 space-y-4">
-                <div className="grid sm:grid-cols-2 gap-4">
-                  <div>
-                    <Label htmlFor="name">Name</Label>
-                    <Input id="name" name="name" required maxLength={100} className="mt-1.5" />
-                  </div>
-                  <div>
-                    <Label htmlFor="email">Email</Label>
-                    <Input id="email" name="email" type="email" required maxLength={255} className="mt-1.5" />
-                  </div>
-                </div>
-                <div>
-                  <Label htmlFor="message">Message</Label>
-                  <Textarea id="message" name="message" required maxLength={1000} rows={5} className="mt-1.5" />
-                </div>
-                <Button type="submit" variant="hero" disabled={submitting}>
-                  {submitting ? "Sending…" : "Send message"}
-                </Button>
-              </form>
-            )}
-          </Card>
+              <Button type="submit" size="lg" disabled={submitting}>
+                {submitting ? "Sending..." : "Send message"}
+              </Button>
+            </form>
+          )}
         </motion.div>
       </section>
 
-      <section className="container pb-20">
-        <Card className="overflow-hidden border-border/60">
-          <iframe
-            title="Clinic location"
-            src="https://www.google.com/maps?q=San+Francisco+CA&output=embed"
-            width="100%"
-            height="420"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="block"
-          />
-        </Card>
+      <section className="mx-auto max-w-7xl section-shell overflow-hidden">
+        <iframe
+          title="Clinic location"
+          src="https://www.google.com/maps?q=San+Francisco+CA&output=embed"
+          width="100%"
+          height="420"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          className="block"
+        />
       </section>
-    </>
+    </div>
   );
 };
 

@@ -1,3 +1,3 @@
-# Welcome to your Lovable project
+# Brightsmile Dental Studio
 
-TODO: Document your project here
+Frontend for a modern dental clinic website with service pages, contact details, and appointment booking.

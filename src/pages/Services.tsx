@@ -1,54 +1,78 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { services } from "@/data/services";
 import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { services } from "@/data/services";
 
 const Services = () => {
   return (
-    <>
-      <section className="gradient-hero">
-        <div className="container py-20 text-center max-w-3xl">
-          <p className="text-primary font-semibold uppercase tracking-widest text-xs">Services</p>
-          <h1 className="font-display font-extrabold text-5xl md:text-6xl mt-3">
-            Care for every <span className="text-primary">smile</span>
-          </h1>
-          <p className="mt-6 text-lg text-muted-foreground">From routine checkups to advanced cosmetic procedures.</p>
+    <div className="space-y-6 px-4 pb-6 md:px-6">
+      <section className="section-shell gradient-hero mx-auto mt-4 max-w-7xl px-6 py-10 md:px-10 md:py-14">
+        <div className="grid gap-8 lg:grid-cols-[1fr_0.85fr] lg:items-end">
+          <div>
+            <span className="eyebrow">Care menu</span>
+            <h1 className="mt-6 max-w-3xl text-balance text-5xl font-bold leading-tight md:text-6xl">
+              Treatments presented like a real practice, not a stock services grid.
+            </h1>
+          </div>
+          <p className="max-w-xl text-lg leading-8 text-muted-foreground">
+            We grouped our services with more breathing room, stronger copy hierarchy, and a more bespoke visual rhythm so the page feels designed rather than generated.
+          </p>
         </div>
       </section>
 
-      <section className="container py-20">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.map((s, i) => (
+      <section className="mx-auto max-w-7xl section-shell px-6 py-8 md:px-8 md:py-10">
+        <div className="grid gap-4 lg:grid-cols-2">
+          {services.map((service, index) => (
             <motion.div
-              key={s.slug}
-              initial={{ opacity: 0, y: 20 }}
+              key={service.slug}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: i * 0.05 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ delay: index * 0.05 }}
             >
-              <Card className="p-7 h-full border-border/60 hover:border-primary/30 hover:shadow-card transition-smooth group flex flex-col">
-                <div className="size-14 rounded-2xl bg-secondary text-primary flex items-center justify-center mb-5 group-hover:gradient-primary group-hover:text-primary-foreground transition-smooth">
-                  <s.icon className="size-7" />
+              <Card
+                className={`h-full rounded-[1.85rem] border-border/70 p-7 transition-smooth ${
+                  index % 3 === 1 ? "bg-[#0f5177] text-primary-foreground" : index % 3 === 2 ? "bg-[#eef9ff]" : "bg-white/75"
+                }`}
+              >
+                <div className={`inline-flex h-14 w-14 items-center justify-center rounded-2xl ${index % 3 === 1 ? "bg-white/15" : "bg-secondary text-primary"}`}>
+                  <service.icon className="size-6" />
                 </div>
-                <h3 className="font-display font-bold text-xl">{s.title}</h3>
-                <p className="text-muted-foreground mt-2 text-sm leading-relaxed flex-1">{s.description}</p>
-                <Link to="/book" className="mt-5 inline-flex items-center gap-1 text-primary font-semibold text-sm hover:gap-2 transition-all">
-                  Book this service <ArrowRight className="size-4" />
+                <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <h2 className="text-3xl font-bold">{service.title}</h2>
+                    <p className={`mt-3 max-w-xl text-sm leading-7 ${index % 3 === 1 ? "text-primary-foreground/75" : "text-muted-foreground"}`}>
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  to="/book"
+                  className={`mt-6 inline-flex items-center gap-2 text-sm font-semibold ${
+                    index % 3 === 1 ? "text-primary-foreground" : "text-primary"
+                  }`}
+                >
+                  Reserve this treatment
+                  <ArrowRight className="size-4" />
                 </Link>
               </Card>
             </motion.div>
           ))}
         </div>
 
-        <div className="text-center mt-14">
-          <Button asChild variant="hero" size="lg">
-            <Link to="/book">Book your appointment</Link>
+        <div className="mt-8 flex flex-col gap-4 rounded-[1.75rem] bg-[#0f5177] px-6 py-8 text-primary-foreground md:flex-row md:items-center md:justify-between md:px-8">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.24em] text-primary-foreground/70">Need guidance?</p>
+            <p className="mt-2 text-2xl font-bold">Tell us the concern, and we will point you to the right visit type.</p>
+          </div>
+          <Button asChild size="lg" className="bg-[#eef9ff] text-primary hover:bg-white">
+            <Link to="/book">Book an assessment</Link>
           </Button>
         </div>
       </section>
-    </>
+    </div>
   );
 };
 

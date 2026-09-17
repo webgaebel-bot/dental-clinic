@@ -74,14 +74,28 @@ const Book = () => {
 
     setSubmitting(true);
     try {
-      const { error } = await supabase.functions.invoke("submit-booking", {
-        body: parsed.data,
-      });
-      if (error) {
-        throw error;
+      if (!import.meta.env.VITE_SUPABASE_URL) {
+        // Fallback for demo/offline/preview mode when Supabase is not configured
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        try {
+          const existing = JSON.parse(localStorage.getItem("dental_appointments") || "[]");
+          existing.push({ ...parsed.data, id: Date.now(), created_at: new Date().toISOString() });
+          localStorage.setItem("dental_appointments", JSON.stringify(existing));
+        } catch {
+          // ignore local storage issues if restricted
+        }
+        setSent(true);
+        toast.success("Appointment request sent.");
+      } else {
+        const { error } = await supabase.functions.invoke("submit-booking", {
+          body: parsed.data,
+        });
+        if (error) {
+          throw error;
+        }
+        setSent(true);
+        toast.success("Appointment request sent.");
       }
-      setSent(true);
-      toast.success("Appointment request sent.");
     } catch (error) {
       console.error(error);
       toast.error("Something went wrong. Please call us directly.");
